@@ -30,7 +30,7 @@ export function homeSchema() {
   }
 }
 
-export function breadcrumbSchema(name: string, path: '/portfolio' | '/episodes' | '/disclaimer') {
+export function breadcrumbSchema(name: string, path: '/portfolio' | '/episodes' | '/books' | '/disclaimer') {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

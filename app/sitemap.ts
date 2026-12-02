@@ -25,6 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/books`,
+      lastModified: '2026-08-28',
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
       url: `${SITE_URL}/disclaimer`,
       lastModified: '2026-06-01',
       changeFrequency: 'yearly',
