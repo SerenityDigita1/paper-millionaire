@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { shareImage } from '@/lib/seo'
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from '@/lib/site'
 
 const inter = Inter({
@@ -31,11 +32,13 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Change My Trajectory',
     type: 'website',
+    images: [shareImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: [shareImage.url],
   },
 }
 
