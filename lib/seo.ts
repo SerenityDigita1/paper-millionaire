@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site'
 
-type PagePath = '/' | '/portfolio' | '/episodes' | '/disclaimer'
+type PagePath = '/' | '/portfolio' | '/episodes' | '/books' | '/disclaimer'
 
 export function pageMetadata({
   title,

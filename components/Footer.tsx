@@ -24,6 +24,7 @@ export default function Footer() {
           </a>
           <Link href="/portfolio" className="hover:text-gold transition-colors">Portfolio</Link>
           <Link href="/episodes"  className="hover:text-gold transition-colors">Episodes</Link>
+          <Link href="/books"     className="hover:text-gold transition-colors">Books</Link>
         </div>
       </div>
     </footer>

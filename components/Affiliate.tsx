@@ -1,4 +1,4 @@
-const TAG = process.env.NEXT_PUBLIC_AMAZON_TAG ?? ""
+const TAG = process.env.NEXT_PUBLIC_AMAZON_TAG || "Digijohn-20"
 
 export default function Affiliate({
   asin,
