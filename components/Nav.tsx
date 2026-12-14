@@ -6,9 +6,15 @@ const links = [
   { href: '/',           label: 'Home' },
   { href: '/portfolio',  label: 'Portfolio' },
   { href: '/episodes',   label: 'Episodes' },
+  { href: '/notes',      label: 'Notes' },
   { href: '/books',      label: 'Books' },
   { href: '/disclaimer', label: 'Disclaimer' },
 ]
+
+function isActive(path: string, href: string) {
+  if (href === '/') return path === '/'
+  return path === href || path.startsWith(`${href}/`)
+}
 
 export default function Nav() {
   const path = usePathname()
@@ -28,7 +34,7 @@ export default function Nav() {
               <Link
                 href={l.href}
                 className={`text-sm font-mono tracking-wide transition-colors ${
-                  path === l.href
+                  isActive(path, l.href)
                     ? 'text-gold'
                     : 'text-white/50 hover:text-white'
                 }`}
