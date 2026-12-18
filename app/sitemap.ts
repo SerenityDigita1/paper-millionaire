@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { EPISODES } from '@/lib/episodes'
+import { NOTES, notePath } from '@/lib/notes'
 import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,8 +26,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/notes`,
+      lastModified: '2026-12-14',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    ...NOTES.map((note) => ({
+      url: `${SITE_URL}${notePath(note.slug)}`,
+      lastModified: note.date,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    {
       url: `${SITE_URL}/books`,
-      lastModified: '2026-08-28',
+      lastModified: '2026-12-14',
       changeFrequency: 'monthly',
       priority: 0.5,
     },

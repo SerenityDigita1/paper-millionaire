@@ -4,6 +4,7 @@ import Affiliate from '@/components/Affiliate'
 import JsonLd from '@/components/JsonLd'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
 import { EPISODES } from '@/lib/episodes'
+import { NOTES, notePath } from '@/lib/notes'
 import { homeSchema } from '@/lib/schema'
 import { homeMetadata } from '@/lib/seo'
 
@@ -80,6 +81,29 @@ export default function Home() {
         </section>
       )}
 
+      {/* Notebook */}
+      <section className="mb-20">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-white font-mono text-lg tracking-wide">From the notebook</h2>
+          <Link href="/notes" className="text-gold font-mono text-xs hover:underline">
+            All notes →
+          </Link>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          {NOTES.map((note) => (
+            <Link
+              key={note.slug}
+              href={notePath(note.slug)}
+              className="bg-card border border-white/10 rounded-lg p-6 block hover:border-gold/40 transition-colors"
+            >
+              <p className="text-gold font-mono text-xs mb-2">{note.date}</p>
+              <h3 className="text-white font-bold mb-2">{note.title}</h3>
+              <p className="text-white/50 text-sm leading-relaxed">{note.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="mb-20">
         <h2 className="text-white font-mono text-lg tracking-wide mb-8">How It Works</h2>
@@ -149,6 +173,10 @@ export default function Home() {
         </div>
         <p className="text-white/30 text-xs font-mono mt-6">
           Amazon Associates, we earn on qualifying purchases at no extra cost. Not financial advice. Not sponsored stock picks.
+        </p>
+        <p className="text-white/30 text-xs font-mono mt-2">
+          <Link href="/books" className="text-gold hover:underline">Books</Link>
+          {' '}reviewed December 14, 2026. Same four links.
         </p>
       </section>
 

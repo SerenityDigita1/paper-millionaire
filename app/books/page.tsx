@@ -1,11 +1,14 @@
+import Link from 'next/link'
 import Affiliate from '@/components/Affiliate'
 import JsonLd from '@/components/JsonLd'
+import Placeholder from '@/components/Placeholder'
 import { breadcrumbSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: 'Books',
-  description: 'Books and desk tools linked from the $100K experiment. Paper trades only, not financial advice.',
+  description:
+    'Books and desk tools linked from the $100K experiment, reviewed December 14, 2026. Paper trades only, not financial advice.',
   path: '/books',
 })
 
@@ -64,8 +67,32 @@ export default function BooksPage() {
       <p className="text-gold font-mono text-xs tracking-widest uppercase mb-4">Reading</p>
       <h1 className="text-4xl font-bold text-white mb-4">Books</h1>
       <p className="text-white/50 text-sm leading-relaxed mb-8">
-        The same books and desk tools linked on the homepage.
+        Reviewed December 14, 2026. These are the same books and desk tools
+        linked on the homepage. A new title lands here only after it has
+        actually been used on the desk.
       </p>
+
+      <aside className="border border-white/10 rounded-lg p-5 mb-10">
+        <h2 className="text-white font-bold text-sm mb-2">What changed in this review</h2>
+        <p className="text-white/60 text-sm leading-relaxed">
+          The shelf is still four links: two books, a journal, and a second
+          monitor. Each link is an Amazon search for that item, with the site
+          affiliate tag. Prices and ASINs stay off this page.
+        </p>
+        <Placeholder>
+          [JOHN: add a book you finished after August 2026, or delete this block]
+        </Placeholder>
+        <p className="text-white/40 text-xs font-mono mt-4">
+          Year-end notes:{' '}
+          <Link href="/notes/2026-recap" className="text-gold hover:underline">
+            2026 recap
+          </Link>
+          {' · '}
+          <Link href="/notes/2027-plan" className="text-gold hover:underline">
+            2027 plan
+          </Link>
+        </p>
+      </aside>
 
       <aside className="border border-gold/30 bg-gold/5 rounded-lg p-5 mb-10">
         <h2 className="text-white font-bold text-sm mb-2">Affiliate disclosure</h2>

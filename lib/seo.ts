@@ -1,7 +1,15 @@
 import type { Metadata } from 'next'
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site'
 
-type PagePath = '/' | '/portfolio' | '/episodes' | '/books' | '/disclaimer'
+export type PagePath =
+  | '/'
+  | '/portfolio'
+  | '/episodes'
+  | '/books'
+  | '/disclaimer'
+  | '/notes'
+  | '/notes/2026-recap'
+  | '/notes/2027-plan'
 
 export const shareImage = {
   url: '/opengraph-image',
